@@ -551,19 +551,18 @@
     <div class="ot-card reveal">
       <div class="ot-head">
         <div class="ot-code"><span data-i18n="wo_label">WORK ORDER</span> <b>#CARPRICE-04</b> · <span data-i18n="p4_tag">Data & Machine Learning</span></div>
-        <div class="ot-status" data-i18n="status_wip">In development</div>
+        <div class="ot-status" data-i18n="status_live">Live</div>
       </div>
       <div class="ot-body">
         <div class="ot-title" data-i18n="p4_title">CarPrice — Car Price Estimation App</div>
-        <p class="ot-desc" data-i18n="p4_desc">A web app that estimates car prices using scraped market data and machine learning.</p>
+        <p class="ot-desc" data-i18n="p4_desc">A web app that estimates a car's price by analyzing real market listings with machine learning.</p>
         <ul class="ot-challenges">
-          <li data-i18n="p4_c1">Built a scraper to collect car listing data from online marketplaces.</li>
-          <li data-i18n="p4_c2">Cleaned and engineered features from raw listing data (brand, mileage, year, condition).</li>
-          <li data-i18n="p4_c3">Trained and evaluated a machine learning model for price prediction.</li>
-          <li data-i18n="p4_c4">Exposed the model through an API to power the estimation web app.</li>
+          <li data-i18n="p4_c1">Collected real car listing data from the web.</li>
+          <li data-i18n="p4_c2">Trained a machine learning model to predict prices.</li>
+          <li data-i18n="p4_c3">Built a simple web app where you enter a car's details and get a price estimate.</li>
         </ul>
         <div class="ot-stack">
-          <span>Python</span><span>Scraping</span><span>Scikit-learn</span><span>FastAPI</span><span>React</span>
+          <span>Python</span><span>Machine Learning</span><span>React</span>
         </div>
         <div class="ot-links">
           <a href="#" data-i18n="link_source">Source code →</a>
@@ -573,20 +572,19 @@
 
     <div class="ot-card reveal">
       <div class="ot-head">
-        <div class="ot-code"><span data-i18n="wo_label">WORK ORDER</span> <b>#SMARTSORT-05</b> · <span data-i18n="p5_tag">AI Automation</span></div>
-        <div class="ot-status" data-i18n="status_wip">In development</div>
+        <div class="ot-code"><span data-i18n="wo_label">WORK ORDER</span> <b>#VISIONVOLT-05</b> · <span data-i18n="p5_tag">AI Tool</span></div>
+        <div class="ot-status" data-i18n="status_live">Live</div>
       </div>
       <div class="ot-body">
-        <div class="ot-title" data-i18n="p5_title">SmartSort — AI File Classifier</div>
-        <p class="ot-desc" data-i18n="p5_desc">A tool that uses AI to automatically classify uploaded files into user-defined categories and modules, with a choice of local or cloud inference.</p>
+        <div class="ot-title" data-i18n="p5_title">VisionVolt — AI File Sorter</div>
+        <p class="ot-desc" data-i18n="p5_desc">A tool that automatically sorts uploaded files into custom categories, and can run locally or in the cloud depending on your needs.</p>
         <ul class="ot-challenges">
-          <li data-i18n="p5_c1">Designed a configurable classification system by category and module.</li>
-          <li data-i18n="p5_c2">Integrated two interchangeable inference engines: local (CLIP) and cloud (Qwen2).</li>
-          <li data-i18n="p5_c3">Built a switch to run classification locally or in the cloud depending on user needs.</li>
-          <li data-i18n="p5_c4">Built the file ingestion and processing pipeline (extraction, classification, sorting).</li>
+          <li data-i18n="p5_c1">Users define their own categories and how files should be sorted.</li>
+          <li data-i18n="p5_c2">Choice between two AI models: one for local use, one for cloud use.</li>
+          <li data-i18n="p5_c3">Simple switch to run the sorting locally or online.</li>
         </ul>
         <div class="ot-stack">
-          <span>Python</span><span>CLIP</span><span>Qwen2</span><span>FastAPI</span><span>React</span>
+          <span>Python</span><span>AI models</span><span>React</span>
         </div>
         <div class="ot-links">
           <a href="#" data-i18n="link_source">Source code →</a>
@@ -682,18 +680,16 @@ const translations = {
     p3_c4:"Integrated AI features via external APIs",
     p4_tag:"Data & Machine Learning",
     p4_title:"CarPrice — Car Price Estimation App",
-    p4_desc:"A <b>web app</b> that estimates car prices using <b>scraped market data</b> and a <b>machine learning</b> model, from raw listings to a price prediction API.",
-    p4_c1:"Built a scraper to collect car listing data from online marketplaces",
-    p4_c2:"Cleaned and engineered features from raw listing data (brand, mileage, year, condition)",
-    p4_c3:"Trained and evaluated a machine learning model for price prediction",
-    p4_c4:"Exposed the model through an API to power the estimation web app",
-    p5_tag:"AI Automation",
-    p5_title:"SmartSort — AI File Classifier",
-    p5_desc:"A tool that uses <b>AI</b> to automatically classify uploaded files into user-defined <b>categories and modules</b>, with a choice of <b>local or cloud inference</b>.",
-    p5_c1:"Designed a configurable classification system by category and module",
-    p5_c2:"Integrated two interchangeable inference engines: local (CLIP) and cloud (Qwen2)",
-    p5_c3:"Built a switch to run classification locally or in the cloud depending on user needs",
-    p5_c4:"Built the file ingestion and processing pipeline (extraction, classification, sorting)",
+    p4_desc:"A <b>web app</b> that estimates a car's price by analyzing real market listings with <b>machine learning</b>.",
+    p4_c1:"Collected real car listing data from the web",
+    p4_c2:"Trained a machine learning model to predict prices",
+    p4_c3:"Built a simple web app where you enter a car's details and get a price estimate",
+    p5_tag:"AI Tool",
+    p5_title:"VisionVolt — AI File Sorter",
+    p5_desc:"A tool that automatically sorts uploaded files into custom categories, and can run <b>locally or in the cloud</b> depending on your needs.",
+    p5_c1:"Users define their own categories and how files should be sorted",
+    p5_c2:"Choice between two AI models: one for local use, one for cloud use",
+    p5_c3:"Simple switch to run the sorting locally or online",
     experience_tag:"04 — Background", experience_title:"Background",
     tl1_title:"CMMS — Maintenance management system", tl1_org:"FULL-STACK PROJECT",
     tl1_desc:"Designed and built a computerized maintenance management system (CMMS) for aircraft tracking, working in a pair, from data modeling to the user interface.",
@@ -748,18 +744,16 @@ const translations = {
     p3_c4:"Intégration de fonctionnalités d'intelligence artificielle via des API externes",
     p4_tag:"Data & Machine Learning",
     p4_title:"CarPrice — Estimation de prix de voitures",
-    p4_desc:"Application web qui estime le prix d'une voiture à partir de <b>données de marché scrapées</b> et d'un modèle de <b>machine learning</b>, des annonces brutes jusqu'à l'API de prédiction.",
-    p4_c1:"Développement d'un scraper pour collecter les données d'annonces automobiles en ligne",
-    p4_c2:"Nettoyage et création de features à partir des données brutes (marque, kilométrage, année, état)",
-    p4_c3:"Entraînement et évaluation d'un modèle de machine learning pour la prédiction de prix",
-    p4_c4:"Exposition du modèle via une API alimentant l'application web d'estimation",
-    p5_tag:"Automatisation IA",
-    p5_title:"SmartSort — Classificateur de fichiers par IA",
-    p5_desc:"Outil qui utilise l'<b>IA</b> pour classer automatiquement les fichiers importés selon des <b>catégories et modules</b> définis par l'utilisateur, avec un choix d'<b>exécution locale ou cloud</b>.",
-    p5_c1:"Conception d'un système de classification configurable par catégorie et module",
-    p5_c2:"Intégration de deux moteurs d'inférence interchangeables : local (CLIP) et cloud (Qwen2)",
-    p5_c3:"Mise en place d'un système de bascule entre exécution locale et cloud selon les besoins",
-    p5_c4:"Construction du pipeline de traitement des fichiers (extraction, classification, rangement)",
+    p4_desc:"Application web qui estime le prix d'une voiture en analysant de vraies annonces du marché grâce au <b>machine learning</b>.",
+    p4_c1:"Collecte de vraies données d'annonces automobiles sur le web",
+    p4_c2:"Entraînement d'un modèle de machine learning pour prédire les prix",
+    p4_c3:"Application web simple : on entre les infos de la voiture et on obtient une estimation",
+    p5_tag:"Outil IA",
+    p5_title:"VisionVolt — Tri de fichiers par IA",
+    p5_desc:"Outil qui trie automatiquement les fichiers importés dans des catégories personnalisées, et qui peut fonctionner <b>en local ou dans le cloud</b> selon les besoins.",
+    p5_c1:"L'utilisateur définit ses propres catégories et la façon de trier les fichiers",
+    p5_c2:"Choix entre deux modèles d'IA : un pour l'usage local, un pour le cloud",
+    p5_c3:"Bascule simple entre tri en local ou en ligne",
     experience_tag:"04 — Parcours", experience_title:"Parcours",
     tl1_title:"GMAO — Système de gestion de maintenance", tl1_org:"PROJET FULL-STACK",
     tl1_desc:"Conception et développement d'une application de gestion de maintenance assistée par ordinateur (GMAO) pour le suivi d'aéronefs, en binôme, de la modélisation des données à l'interface utilisateur.",
@@ -814,18 +808,16 @@ const translations = {
     p3_c4:"دمج ميزات الذكاء الاصطناعي عبر واجهات برمجة تطبيقات (API) خارجية",
     p4_tag:"البيانات والتعلم الآلي",
     p4_title:"CarPrice — تطبيق لتقدير أسعار السيارات",
-    p4_desc:"تطبيق ويب يقدّر سعر السيارة اعتماداً على <b>بيانات السوق المستخرجة (scraping)</b> ونموذج <b>تعلم آلي</b>، من الإعلانات الخام إلى واجهة برمجية للتنبؤ بالسعر.",
-    p4_c1:"تطوير أداة استخراج بيانات (scraper) لجمع إعلانات السيارات من مواقع البيع عبر الإنترنت",
-    p4_c2:"تنظيف البيانات واستخلاص الخصائص (الماركة، الكيلومتراج، السنة، الحالة)",
-    p4_c3:"تدريب وتقييم نموذج تعلم آلي للتنبؤ بالسعر",
-    p4_c4:"عرض النموذج عبر واجهة برمجية (API) تُغذّي تطبيق التقدير",
-    p5_tag:"أتمتة بالذكاء الاصطناعي",
-    p5_title:"SmartSort — مصنّف الملفات بالذكاء الاصطناعي",
-    p5_desc:"أداة تستخدم <b>الذكاء الاصطناعي</b> لتصنيف الملفات المستوردة تلقائياً حسب <b>فئات ووحدات</b> يحددها المستخدم، مع إمكانية اختيار <b>التنفيذ محلياً أو عبر السحابة</b>.",
-    p5_c1:"تصميم نظام تصنيف قابل للتخصيص حسب الفئة والوحدة",
-    p5_c2:"دمج محركي استنتاج قابلين للتبديل: محلي (CLIP) وسحابي (Qwen2)",
-    p5_c3:"إنشاء آلية للتبديل بين التنفيذ المحلي والسحابي حسب الحاجة",
-    p5_c4:"بناء خط معالجة الملفات (الاستخراج، التصنيف، الترتيب)",
+    p4_desc:"تطبيق ويب يقدّر سعر السيارة من خلال تحليل إعلانات حقيقية من السوق باستخدام <b>التعلم الآلي</b>.",
+    p4_c1:"جمع بيانات حقيقية لإعلانات السيارات من الإنترنت",
+    p4_c2:"تدريب نموذج تعلم آلي للتنبؤ بالأسعار",
+    p4_c3:"تطبيق ويب بسيط: تُدخل معلومات السيارة وتحصل على تقدير للسعر",
+    p5_tag:"أداة ذكاء اصطناعي",
+    p5_title:"VisionVolt — أداة فرز الملفات بالذكاء الاصطناعي",
+    p5_desc:"أداة تفرز الملفات المستوردة تلقائياً ضمن فئات مخصصة، ويمكنها العمل <b>محلياً أو عبر السحابة</b> حسب الحاجة.",
+    p5_c1:"يحدد المستخدم فئاته الخاصة وطريقة فرز الملفات",
+    p5_c2:"اختيار بين نموذجين للذكاء الاصطناعي: واحد للاستخدام المحلي وآخر للسحابة",
+    p5_c3:"تبديل بسيط بين الفرز المحلي أو عبر الإنترنت",
     experience_tag:"04 — المسار", experience_title:"المسار",
     tl1_title:"GMAO — نظام إدارة الصيانة", tl1_org:"مشروع متكامل (Full-Stack)",
     tl1_desc:"تصميم وتطوير نظام إدارة صيانة بالحاسوب لتتبع الطائرات، بالعمل ضمن فريق مكوّن من شخصين، من نمذجة البيانات إلى واجهة المستخدم.",
