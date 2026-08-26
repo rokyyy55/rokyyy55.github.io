@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toubal Hana — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0a0f1c;
+    --navy-panel:#101828;
+    --navy-panel-2:#151f30;
+    --line:#243043;
+    --line-soft:#1b2534;
+    --amber:#e8a53d;
+    --amber-bright:#ffc266;
+    --text-hi:#eef1f6;
+    --text-mid:#a7b0c2;
+    --text-low:#69748a;
+    --green:#4fd68c;
+    --red:#e86a5c;
+    --radius:2px;
+    --font-display:'Space Grotesk','Cairo', sans-serif;
+    --font-mono:'JetBrains Mono','Cairo', monospace;
+    --font-body:'Inter','Cairo', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--navy-deep);
+    color:var(--text-hi);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    background-position:-1px -1px;
+  }
+
+  ::selection{background:var(--amber); color:var(--navy-deep);}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- status bar ---------- */
+  .statusbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,15,28,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .statusbar-inner{
+    max-width:1120px; margin:0 auto; padding:0 32px;
+    height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{
+    font-family:var(--font-mono); font-weight:600; font-size:15px;
+    letter-spacing:0.5px; display:flex; align-items:center; gap:10px; white-space:nowrap;
+  }
+  .brand .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 8px var(--green);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;} 50%{opacity:0.35;}
+  }
+  .statusbar-right{display:flex; align-items:center; gap:22px;}
+  nav{display:flex; gap:36px;}
+  nav a{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--text-mid);
+    letter-spacing:0.8px; text-transform:uppercase; position:relative;
+    transition:color 0.2s ease;
+  }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px;
+    background:var(--amber); transition:width 0.25s ease;
+  }
+  nav a:hover{color:var(--amber-bright);}
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text-hi); font-size:22px; cursor:pointer;}
+
+  /* language switcher */
+  .lang-switch{display:flex; gap:2px; background:var(--navy-panel); border:1px solid var(--line); border-radius:var(--radius); padding:3px;}
+  .lang-btn{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.5px; color:var(--text-mid);
+    background:none; border:none; padding:6px 10px; border-radius:1px; cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .lang-btn:hover{color:var(--text-hi);}
+  .lang-btn.active{background:var(--amber); color:var(--navy-deep); font-weight:600;}
+
+  @media (max-width:760px){
+    nav{
+      position:fixed; top:64px; left:0; right:0; background:var(--navy-panel);
+      flex-direction:column; padding:20px 32px; gap:18px; border-bottom:1px solid var(--line);
+      transform:translateY(-140%); transition:transform 0.3s ease; z-index:99;
+    }
+    nav.open{transform:translateY(0);}
+    .nav-toggle{display:block;}
+    .statusbar-right{gap:12px;}
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-scan{
+    position:absolute; left:0; right:0; top:-140px; height:140px;
+    background:linear-gradient(180deg, transparent, rgba(232,165,61,0.10), transparent);
+    pointer-events:none; animation:scanMove 9s linear infinite; z-index:0;
+  }
+  @keyframes scanMove{
+    0%{top:-140px;}
+    100%{top:100%;}
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr auto; gap:48px; align-items:end; width:100%;
+    position:relative; z-index:1;
+  }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--amber);
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:12px;
+    opacity:0; animation:fadeInUp 0.6s ease 0.1s forwards;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--amber);}
+  h1.name{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(42px, 7vw, 84px); line-height:1.02; letter-spacing:-1px;
+    color:var(--text-hi); margin-bottom:20px;
+    opacity:0; animation:fadeInUp 0.7s ease 0.22s forwards;
+  }
+  h1.name span{color:var(--amber);}
+  @keyframes fadeInUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .role-line{
+    font-family:var(--font-body); font-size:clamp(16px,2vw,20px); color:var(--text-mid);
+    max-width:560px; margin-bottom:34px; min-height:3.2em;
+  }
+  .role-line .cursor{display:inline-block; width:2px; height:1em; background:var(--amber); margin-inline-start:2px; vertical-align:-2px; animation:blink 0.9s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero-cta{display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:fadeInUp 0.6s ease 0.5s forwards;}
+  .btn{
+    font-family:var(--font-mono); font-size:13px; letter-spacing:0.5px;
+    padding:14px 26px; border-radius:var(--radius); text-transform:uppercase;
+    transition:all 0.2s ease; display:inline-block; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--amber); color:var(--navy-deep); font-weight:600;}
+  .btn-primary:hover{background:var(--amber-bright); transform:translateY(-2px); box-shadow:0 8px 28px rgba(232,165,61,0.28);}
+  .btn-ghost{border-color:var(--line); color:var(--text-hi);}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber-bright); transform:translateY(-2px);}
+
+  /* readout panel */
+  .readout{
+    font-family:var(--font-mono); background:var(--navy-panel);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; min-width:230px;
+    opacity:0; animation:fadeInUp 0.7s ease 0.35s forwards;
+  }
+  .readout .row{
+    display:flex; justify-content:space-between; gap:14px; font-size:11.5px;
+    padding:7px 0; border-bottom:1px dashed var(--line-soft); color:var(--text-mid);
+  }
+  .readout .row:last-child{border-bottom:none;}
+  .readout .row b{color:var(--text-hi); font-weight:500; text-align:end;}
+
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .readout{min-width:0;}
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:120px 0; position:relative;}
+  .sec-head{margin-bottom:56px;}
+  .sec-tag{
+    font-family:var(--font-mono); font-size:12px; color:var(--amber);
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:14px;
+  }
+  .sec-title{
+    font-family:var(--font-display); font-weight:600;
+    font-size:clamp(28px,4vw,40px); color:var(--text-hi);
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  #projects .ot-card.reveal:nth-of-type(2){transition-delay:0.08s;}
+  #projects .ot-card.reveal:nth-of-type(3){transition-delay:0.16s;}
+  #projects .ot-card.reveal:nth-of-type(4){transition-delay:0.24s;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:start;}
+  .about-text p{color:var(--text-mid); font-size:16px; margin-bottom:18px; max-width:52ch;}
+  .about-text strong{color:var(--text-hi); font-weight:600;}
+
+  .stat-list{display:grid; gap:0; border-top:1px solid var(--line);}
+  .stat-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .stat-num{font-family:var(--font-mono); font-size:26px; color:var(--amber); font-weight:600;}
+  .stat-label{font-family:var(--font-mono); font-size:12px; color:var(--text-mid); text-transform:uppercase; letter-spacing:0.6px;}
+
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr; gap:40px;}}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .skill-card{background:var(--navy-panel); padding:28px; position:relative; overflow:hidden;}
+  .skill-card::before{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 0.35s ease;
+    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), rgba(232,165,61,0.10), transparent 70%);
+  }
+  .skill-card:hover::before{opacity:1;}
+  .skill-card h4{
+    font-family:var(--font-mono); font-size:12px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:1px; margin-bottom:18px; position:relative;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px; position:relative;}
+  .skill-tag{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--text-hi);
+    background:var(--navy-panel-2); border:1px solid var(--line);
+    padding:6px 12px; border-radius:var(--radius);
+    transition:border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .skill-tag:hover{border-color:var(--amber); color:var(--amber-bright); transform:translateY(-2px);}
+
+  /* ---------- projects (OT cards) ---------- */
+  .ot-card{
+    background:var(--navy-panel); border:1px solid var(--line); border-radius:var(--radius);
+    margin-bottom:28px; overflow:hidden; position:relative;
+  }
+  .ot-card::before{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 0.35s ease; z-index:0;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(232,165,61,0.07), transparent 70%);
+  }
+  .ot-card:hover::before{opacity:1;}
+  .ot-head{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding:20px 28px; border-bottom:1px solid var(--line); background:var(--navy-panel-2);
+    position:relative; z-index:1;
+  }
+  .ot-code{font-family:var(--font-mono); font-size:13px; color:var(--text-mid); letter-spacing:0.5px;}
+  .ot-code b{color:var(--amber);}
+  .ot-status{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    padding:5px 12px; border-radius:20px; border:1px solid var(--green); color:var(--green);
+    display:flex; align-items:center; gap:6px;
+  }
+  .ot-status::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--green); animation:pulse 2.4s ease-in-out infinite;}
+  .ot-body{padding:28px; position:relative; z-index:1;}
+  .ot-title{font-family:var(--font-display); font-size:24px; font-weight:600; margin-bottom:12px;}
+  .ot-desc{color:var(--text-mid); font-size:15px; margin-bottom:20px; max-width:70ch;}
+  .ot-desc b{color:var(--text-hi); font-weight:500;}
+  .ot-challenges{list-style:none; margin-bottom:22px;}
+  .ot-challenges li{
+    font-size:14px; color:var(--text-mid); padding-inline-start:20px; position:relative; margin-bottom:9px;
+  }
+  .ot-challenges li::before{
+    content:'→'; position:absolute; inset-inline-start:0; color:var(--amber); font-family:var(--font-mono);
+  }
+  html[dir="rtl"] .ot-challenges li::before{content:'←';}
+  .ot-stack{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
+  .ot-stack span{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--text-mid);
+    background:var(--navy-deep); border:1px solid var(--line); padding:5px 10px; border-radius:var(--radius);
+  }
+  .ot-links{display:flex; gap:22px;}
+  .ot-links a{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--text-hi);
+    border-bottom:1px solid var(--line); padding-bottom:2px; transition:all 0.2s ease;
+  }
+  .ot-links a:hover{color:var(--amber-bright); border-color:var(--amber);}
+
+  /* second, lighter project slot */
+  .ot-card.slot-empty .ot-body{
+    display:flex; flex-direction:column; align-items:flex-start; gap:10px; color:var(--text-low);
+  }
+  .ot-card.slot-empty .ot-status{border-color:var(--text-low); color:var(--text-low);}
+  .ot-card.slot-empty .ot-status::before{background:var(--text-low);}
+
+  /* ---------- experience timeline ---------- */
+  .timeline{border-inline-start:1px solid var(--line); padding-inline-start:40px; position:relative;}
+  .tl-item{position:relative; margin-bottom:44px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; inset-inline-start:-45px; top:4px; width:10px; height:10px;
+    border-radius:50%; background:var(--navy-deep); border:2px solid var(--amber);
+  }
+  .tl-date{font-family:var(--font-mono); font-size:12px; color:var(--amber); letter-spacing:0.5px; margin-bottom:6px;}
+  .tl-title{font-family:var(--font-display); font-size:19px; font-weight:600; margin-bottom:8px;}
+  .tl-org{font-size:13.5px; color:var(--text-low); margin-bottom:10px; font-family:var(--font-mono);}
+  .tl-desc{color:var(--text-mid); font-size:14.5px; max-width:62ch;}
+
+  /* ---------- contact ---------- */
+  .contact-panel{
+    background:var(--navy-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:56px; display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .contact-panel::before{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 0.4s ease;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(232,165,61,0.08), transparent 70%);
+  }
+  .contact-panel:hover::before{opacity:1;}
+  .contact-panel > *{position:relative; z-index:1;}
+  .contact-panel h3{font-family:var(--font-display); font-size:clamp(26px,3.5vw,36px); margin-bottom:16px;}
+  .contact-panel p{color:var(--text-mid); max-width:44ch;}
+  .contact-links{display:grid; gap:14px;}
+  .contact-link{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:13.5px; padding:14px 18px;
+    background:var(--navy-panel-2); border:1px solid var(--line); border-radius:var(--radius);
+    color:var(--text-hi); transition:all 0.2s ease;
+  }
+  .contact-link:hover{border-color:var(--amber); color:var(--amber-bright); transform:translateX(3px);}
+  html[dir="rtl"] .contact-link:hover{transform:translateX(-3px);}
+  .contact-link span.arrow{color:var(--amber);}
+
+  @media (max-width:760px){
+    .contact-panel{grid-template-columns:1fr; padding:32px;}
+  }
+
+  footer{
+    padding:36px 0; border-top:1px solid var(--line);
+    font-family:var(--font-mono); font-size:12px; color:var(--text-low);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--navy-deep);}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:5px;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* language fade transition on content swap */
+  .lang-fade{transition:opacity 0.25s ease;}
+  .lang-fade.fading{opacity:0;}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="statusbar-inner wrap" style="padding:0;">
+    <div class="brand"><span class="dot"></span> TOUBAL_HANA // ENG</div>
+    <div class="statusbar-right">
+      <nav id="navMenu">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#experience" data-i18n="nav_experience">Background</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-scan"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Software Engineer — Full-stack</div>
+      <h1 class="name">Toubal Hana<span>.</span></h1>
+      <p class="role-line"><span id="roleText"></span><span class="cursor" aria-hidden="true"></span></p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero_cta_projects">View my projects</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero_cta_contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="readout">
+      <div class="row"><span data-i18n="readout_profile_label">PROFILE</span><b data-i18n="readout_profile_value">SOFTWARE ENG.</b></div>
+      <div class="row"><span data-i18n="readout_education_label">EDUCATION</span><b data-i18n="readout_education_value">USTHB — 5 YRS (COMPLETE)</b></div>
+      <div class="row"><span data-i18n="readout_stack_label">STACK</span><b>JAVA / REACT / PHP</b></div>
+      <div class="row"><span data-i18n="readout_domain_label">DOMAIN</span><b data-i18n="readout_domain_value">BUSINESS SYSTEMS</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head reveal">
+      <div class="sec-tag" data-i18n="about_tag">01 — Profile</div>
+      <h2 class="sec-title" data-i18n="about_title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p data-i18n="about_p1">I completed 5 years of software engineering training at USTHB, specializing in the design of reliable software architectures.</p>
+        <p data-i18n="about_p2">Among other things, I built a CMMS for tracking aircraft maintenance.</p>
+        <p data-i18n="about_p3">What drives me: turning complex operational processes into clear, robust software tools.</p>
+      </div>
+      <div class="stat-list reveal">
+        <div class="stat-item"><span class="stat-label" data-i18n="stat_education_label">Education</span><span class="stat-num" data-i18n="stat_education_value">5 years</span></div>
+        <div class="stat-item"><span class="stat-label" data-i18n="stat_stack_label">Main stack</span><span class="stat-num" data-i18n="stat_stack_value">Full-stack</span></div>
+        <div class="stat-item"><span class="stat-label" data-i18n="stat_projects_label">Projects built</span><span class="stat-num">3+</span></div>
+        <div class="stat-item"><span class="stat-label" data-i18n="stat_db_label">Database</span><span class="stat-num">SQL Server</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <div class="sec-tag" data-i18n="skills_tag">02 — Skills</div>
+      <h2 class="sec-title" data-i18n="skills_title">Technical stack</h2>
+    </div>
+    <div class="skill-groups reveal">
+      <div class="skill-card">
+        <h4 data-i18n="skill_languages_title">Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4 data-i18n="skill_backend_title">Backend</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Spring Boot 3.x</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">REST API</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4 data-i18n="skill_frontend_title">Frontend & mobile</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">React Native</span>
+          <span class="skill-tag">Vite</span>
+          <span class="skill-tag">Recharts</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4 data-i18n="skill_data_title">Data</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL Server</span>
+          <span class="skill-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4 data-i18n="skill_tools_title">Methods & tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Petri nets</span>
+          <span class="skill-tag">Markov chains</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal">
+      <div class="sec-tag" data-i18n="projects_tag">03 — Projects</div>
+      <h2 class="sec-title" data-i18n="projects_title">Selected work</h2>
+    </div>
+
+    <div class="ot-card reveal">
+      <div class="ot-head">
+        <div class="ot-code"><span data-i18n="wo_label">WORK ORDER</span> <b>#GMAO-01</b> · <span data-i18n="p1_tag">Business systems</span></div>
+        <div class="ot-status" data-i18n="status_live">Live</div>
+      </div>
+      <div class="ot-body">
+        <div class="ot-title" data-i18n="p1_title">CMMS — Computerized Maintenance Management System</div>
+        <p class="ot-desc" data-i18n="p1_desc">A full-stack aircraft maintenance management application.</p>
+        <ul class="ot-challenges">
+          <li data-i18n="p1_c1">Migrated the frontend from JavaScript to TypeScript.</li>
+          <li data-i18n="p1_c2">Diagnosed a type mismatch causing silent failures.</li>
+          <li data-i18n="p1_c3">Built a failure-frequency dashboard with Recharts.</li>
+          <li data-i18n="p1_c4">Designed a 4-role permission system.</li>
+        </ul>
+        <div class="ot-stack">
+          <span>Spring Boot</span><span>React</span><span>TypeScript</span><span>SQL Server</span><span>Vite</span>
+        </div>
+        <div class="ot-links">
+          <a href="#" data-i18n="link_source">Source code →</a>
+          <a href="#" data-i18n="link_demo">Live demo →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ot-card reveal">
+      <div class="ot-head">
+        <div class="ot-code"><span data-i18n="wo_label">WORK ORDER</span> <b>#SARPI-02</b> · <span data-i18n="p2_tag">Enterprise communication</span></div>
+        <div class="ot-status" data-i18n="status_live">Live</div>
+      </div>
+      <div class="ot-body">
+        <div class="ot-title" data-i18n="p2_title">SARPI — Collaborative messaging platform</div>
+        <p class="ot-desc" data-i18n="p2_desc">An internal enterprise messaging application.</p>
+        <ul class="ot-challenges">
+          <li data-i18n="p2_c1">Designed a group system linking coworkers on the same project.</li>
+          <li data-i18n="p2_c2">Built file sharing within group conversations.</li>
+          <li data-i18n="p2_c3">Integrated task-progress tracking into the discussion thread.</li>
+        </ul>
+        <div class="ot-stack">
+          <span>PHP</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span>
+        </div>
+        <div class="ot-links">
+          <a href="#" data-i18n="link_source">Source code →</a>
+          <a href="#" data-i18n="link_demo">Live demo →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ot-card reveal">
+      <div class="ot-head">
+        <div class="ot-code"><span data-i18n="wo_label">WORK ORDER</span> <b>#AVARA-03</b> · <span data-i18n="p3_tag">EdTech platform</span></div>
+        <div class="ot-status" data-i18n="status_live">Live</div>
+      </div>
+      <div class="ot-body">
+        <div class="ot-title" data-i18n="p3_title">AVARA — Online English Learning Platform</div>
+        <p class="ot-desc" data-i18n="p3_desc">A full-stack platform for an English-language institute.</p>
+        <ul class="ot-challenges">
+          <li data-i18n="p3_c1">Built a Canva-style drag-and-drop editable dashboard.</li>
+          <li data-i18n="p3_c2">Implemented user authentication for students and teachers.</li>
+          <li data-i18n="p3_c3">Designed an online exam and grading system.</li>
+          <li data-i18n="p3_c4">Integrated AI via external APIs.</li>
+        </ul>
+        <div class="ot-stack">
+          <span>React</span><span>Next.js</span><span>SQL</span><span>AI API</span>
+        </div>
+        <div class="ot-links">
+          <a href="https://avara-institute.com/" target="_blank" rel="noopener" data-i18n="link_demo">Live demo →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal">
+      <div class="sec-tag" data-i18n="experience_tag">04 — Background</div>
+      <h2 class="sec-title" data-i18n="experience_title">Background</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">2026</div>
+        <div class="tl-title" data-i18n="tl1_title">CMMS — Maintenance management system</div>
+        <div class="tl-org" data-i18n="tl1_org">FULL-STACK PROJECT</div>
+        <div class="tl-desc" data-i18n="tl1_desc">Designed and built a CMMS for aircraft tracking, working in a pair.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021 — 2026</div>
+        <div class="tl-title" data-i18n="tl2_title">Engineering — Software Engineering (full 5-year degree)</div>
+        <div class="tl-org">USTHB</div>
+        <div class="tl-desc" data-i18n="tl2_desc">Complete software engineering training.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-panel reveal">
+      <div>
+        <h3 data-i18n="contact_title">Let's talk about your next project.</h3>
+        <p data-i18n="contact_desc">Open to internship and collaboration opportunities. Feel free to reach out.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:toubalhanastudy@gmail.com">Email <span class="arrow">↗</span></a>
+        <a class="contact-link" href="https://github.com/rokyyy55" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span data-i18n="footer_rights">© 2026 TOUBAL HANA — ALL RIGHTS RESERVED</span>
+  <span data-i18n="footer_tagline">DESIGNED & BUILT WITH REACT/TYPESCRIPT IN MIND</span>
+</footer>
+
+<script>
+/* ================= translations ================= */
+const translations = {
+  en:{
+    nav_about:"About", nav_skills:"Skills", nav_projects:"Projects", nav_experience:"Background", nav_contact:"Contact",
+    hero_eyebrow:"Software Engineer — Full-stack",
+    hero_role:"Software engineer trained at USTHB, I build systems that run real operations — from industrial maintenance tracking to collaborative enterprise platforms.",
+    hero_cta_projects:"View my projects", hero_cta_contact:"Get in touch",
+    readout_profile_label:"PROFILE", readout_profile_value:"SOFTWARE ENG.",
+    readout_education_label:"EDUCATION", readout_education_value:"USTHB — 5 YRS (COMPLETE)",
+    readout_stack_label:"STACK", readout_domain_label:"DOMAIN", readout_domain_value:"BUSINESS SYSTEMS",
+    about_tag:"01 — Profile", about_title:"About",
+    about_p1:"I completed <strong>5 years of software engineering training at USTHB</strong>, specializing in the design of reliable software architectures. My approach combines academic rigor — software testing, formal methods — with hands-on pragmatism.",
+    about_p2:"Among other things, I built a <strong>CMMS (Computerized Maintenance Management System)</strong> for tracking aircraft maintenance — a project that put me face to face with real problems of data integrity, role management, and system reliability.",
+    about_p3:"What drives me: turning complex operational processes into clear, robust software tools.",
+    stat_education_label:"Education", stat_education_value:"5 years",
+    stat_stack_label:"Main stack", stat_stack_value:"Full-stack",
+    stat_projects_label:"Projects built", stat_db_label:"Database",
+    skills_tag:"02 — Skills", skills_title:"Technical stack",
+    skill_languages_title:"Languages", skill_backend_title:"Backend", skill_frontend_title:"Frontend & mobile",
+    skill_data_title:"Data", skill_tools_title:"Methods & tools",
+    projects_tag:"03 — Projects", projects_title:"Selected work",
+    wo_label:"WORK ORDER", status_live:"Live", status_tbd:"To fill in",
+    p1_tag:"Business systems",
+    p1_title:"CMMS — Computerized Maintenance Management System",
+    p1_desc:"A <b>full-stack</b> aircraft maintenance management application: work order tracking, scheduling, spare parts inventory, and reliability dashboards (MTTR, failure frequency). Four-tier role system (Admin, Supervisor, Inventory Manager, Maintenance Technician) mirroring how real maintenance teams are organized.",
+    p1_c1:"Progressively migrated the frontend from JavaScript to TypeScript without interrupting development",
+    p1_c2:"Diagnosed and fixed an INT/BIGINT type mismatch causing silent foreign-key constraint failures",
+    p1_c3:"Built a failure-frequency dashboard with Recharts to support decision-making",
+    p1_c4:"Designed a 4-role permission system aligned with the real business organization",
+    p2_tag:"Enterprise communication",
+    p2_title:"SARPI — Collaborative messaging platform",
+    p2_desc:"A web-based <b>internal enterprise messaging</b> application that lets employees create <b>project-based discussion groups</b>. Each group centralizes team conversations, file and work-order sharing for the project, and task-progress tracking.",
+    p2_c1:"Designed a group system that automatically links coworkers on the same project",
+    p2_c2:"Built file sharing and organization within a group conversation",
+    p2_c3:"Integrated task-progress tracking directly into the discussion thread",
+    link_source:"Source code →", link_demo:"Live demo →",
+    p3_tag:"EdTech platform",
+    p3_title:"AVARA — Online English Learning Platform",
+    p3_desc:"A <b>full-stack</b> platform for an English-language institute: student/teacher accounts, a <b>Canva-style drag-and-drop editable dashboard</b>, and online exams with grading.",
+    p3_c1:"Built a Canva-style drag-and-drop dashboard for editable course content",
+    p3_c2:"Implemented user authentication and role-based accounts for students and teachers",
+    p3_c3:"Designed an online exam and grading system",
+    p3_c4:"Integrated AI features via external APIs",
+    experience_tag:"04 — Background", experience_title:"Background",
+    tl1_title:"CMMS — Maintenance management system", tl1_org:"FULL-STACK PROJECT",
+    tl1_desc:"Designed and built a computerized maintenance management system (CMMS) for aircraft tracking, working in a pair, from data modeling to the user interface.",
+    tl2_title:"Engineering — Software Engineering (full 5-year degree)",
+    tl2_desc:"Complete software engineering training: software architectures, testing and quality assurance, formal methods (Markov chains, Petri nets).",
+    contact_title:"Let's talk about your next project.",
+    contact_desc:"Open to internship and collaboration opportunities. Feel free to reach out.",
+    footer_rights:"© 2026 TOUBAL HANA — ALL RIGHTS RESERVED",
+    footer_tagline:"DESIGNED & BUILT WITH REACT/TYPESCRIPT IN MIND",
+    nav_toggle_aria:"Menu"
+  },
+  fr:{
+    nav_about:"À propos", nav_skills:"Compétences", nav_projects:"Projets", nav_experience:"Parcours", nav_contact:"Contact",
+    hero_eyebrow:"Ingénieure logicielle — Full-stack",
+    hero_role:"Ingénieure logicielle formée à l'USTHB, je conçois des systèmes qui gèrent des opérations réelles — du suivi de maintenance industrielle aux plateformes collaboratives d'entreprise.",
+    hero_cta_projects:"Voir mes projets", hero_cta_contact:"Me contacter",
+    readout_profile_label:"PROFIL", readout_profile_value:"ING. LOGICIEL",
+    readout_education_label:"FORMATION", readout_education_value:"USTHB — 5 ANS (COMPLÈTE)",
+    readout_stack_label:"STACK", readout_domain_label:"DOMAINE", readout_domain_value:"SYSTÈMES MÉTIER",
+    about_tag:"01 — Profil", about_title:"À propos",
+    about_p1:"J'ai complété <strong>5 années de formation en génie logiciel à l'USTHB</strong>, où je me suis spécialisée dans la conception d'architectures logicielles fiables. Mon approche combine rigueur académique — tests logiciels, méthodes formelles — et pragmatisme de terrain.",
+    about_p2:"J'ai notamment développé un <strong>GMAO (Gestion de Maintenance Assistée par Ordinateur)</strong> pour le suivi de la maintenance d'aéronefs — un projet qui m'a confrontée à des problématiques concrètes d'intégrité des données, de gestion des rôles et de fiabilité système.",
+    about_p3:"Ce qui m'intéresse : transformer des processus opérationnels complexes en outils logiciels clairs et robustes.",
+    stat_education_label:"Formation", stat_education_value:"5 ans",
+    stat_stack_label:"Stack principale", stat_stack_value:"Full-stack",
+    stat_projects_label:"Projets réalisés", stat_db_label:"Base de données",
+    skills_tag:"02 — Compétences", skills_title:"Stack technique",
+    skill_languages_title:"Langages", skill_backend_title:"Backend", skill_frontend_title:"Frontend & mobile",
+    skill_data_title:"Données", skill_tools_title:"Méthodes & outils",
+    projects_tag:"03 — Projets", projects_title:"Réalisations",
+    wo_label:"ORDRE DE TRAVAIL", status_live:"En production", status_tbd:"À compléter",
+    p1_tag:"Systèmes de gestion métier",
+    p1_title:"GMAO — Gestion de Maintenance Assistée par Ordinateur",
+    p1_desc:"Application <b>full-stack</b> de gestion de la maintenance d'aéronefs : suivi des ordres de travail (OT), planification, gestion du stock de pièces et tableaux de bord de fiabilité (MTTR, fréquence de pannes). Système de rôles à quatre niveaux (Admin, Responsable, Gestionnaire de stock, Technicien) pour refléter l'organisation réelle des équipes de maintenance.",
+    p1_c1:"Migration progressive du frontend de JavaScript vers TypeScript sans interrompre le développement",
+    p1_c2:"Diagnostic et résolution d'un conflit de types INT/BIGINT provoquant des échecs silencieux de contraintes de clé étrangère",
+    p1_c3:"Mise en place d'un tableau de bord de fréquence de pannes avec Recharts pour l'aide à la décision",
+    p1_c4:"Conception d'un système de permissions à 4 rôles aligné sur l'organisation métier réelle",
+    p2_tag:"Communication d'entreprise",
+    p2_title:"SARPI — Plateforme de messagerie collaborative",
+    p2_desc:"Application web de <b>messagerie interne d'entreprise</b> permettant aux collaborateurs de créer des <b>groupes de discussion par projet</b>. Chaque groupe centralise les échanges de l'équipe, le partage de fichiers et d'ordres de travail liés au projet, ainsi que le suivi de l'avancement des tâches.",
+    p2_c1:"Conception d'un système de groupes liant automatiquement les collaborateurs d'un même projet",
+    p2_c2:"Gestion du partage et de l'organisation de fichiers au sein d'une conversation de groupe",
+    p2_c3:"Mise en place d'un suivi d'avancement des tâches directement intégré au fil de discussion",
+    link_source:"Code source →", link_demo:"Démo →",
+    p3_tag:"Plateforme EdTech",
+    p3_title:"AVARA — Plateforme d'apprentissage de l'anglais en ligne",
+    p3_desc:"Plateforme <b>full-stack</b> pour un institut de cours d'anglais : comptes utilisateurs élèves/professeurs, <b>tableau de bord éditable façon Canva</b> (glisser-déposer), et examens en ligne avec notation.",
+    p3_c1:"Conception d'un tableau de bord éditable façon Canva (glisser-déposer) pour le contenu des cours",
+    p3_c2:"Mise en place de l'authentification et des comptes utilisateurs (élèves/professeurs)",
+    p3_c3:"Conception d'un système d'examens en ligne avec notation",
+    p3_c4:"Intégration de fonctionnalités d'intelligence artificielle via des API externes",
+    experience_tag:"04 — Parcours", experience_title:"Parcours",
+    tl1_title:"GMAO — Système de gestion de maintenance", tl1_org:"PROJET FULL-STACK",
+    tl1_desc:"Conception et développement d'une application de gestion de maintenance assistée par ordinateur (GMAO) pour le suivi d'aéronefs, en binôme, de la modélisation des données à l'interface utilisateur.",
+    tl2_title:"Ingénierie — Génie logiciel (diplôme complet, 5 ans)",
+    tl2_desc:"Formation complète en génie logiciel : architectures logicielles, tests et assurance qualité, méthodes formelles (chaînes de Markov, réseaux de Petri).",
+    contact_title:"Discutons de votre prochain projet.",
+    contact_desc:"Disponible pour des opportunités de stage ou de collaboration. N'hésite pas à me contacter.",
+    footer_rights:"© 2026 TOUBAL HANA — TOUS DROITS RÉSERVÉS",
+    footer_tagline:"CONÇU & DÉVELOPPÉ AVEC REACT/TYPESCRIPT EN TÊTE",
+    nav_toggle_aria:"Menu"
+  },
+  ar:{
+    nav_about:"نبذة", nav_skills:"المهارات", nav_projects:"المشاريع", nav_experience:"المسار", nav_contact:"تواصل",
+    hero_eyebrow:"مهندسة برمجيات — متكاملة (Full-Stack)",
+    hero_role:"مهندسة برمجيات تخرجت من USTHB، أصمم أنظمة تدير عمليات حقيقية — من تتبع الصيانة الصناعية إلى منصات العمل التعاونية للشركات.",
+    hero_cta_projects:"عرض مشاريعي", hero_cta_contact:"تواصل معي",
+    readout_profile_label:"الملف الشخصي", readout_profile_value:"مهندسة برمجيات",
+    readout_education_label:"التكوين", readout_education_value:"USTHB — 5 سنوات (مكتملة)",
+    readout_stack_label:"التقنيات", readout_domain_label:"المجال", readout_domain_value:"أنظمة الأعمال",
+    about_tag:"01 — الملف الشخصي", about_title:"نبذة عني",
+    about_p1:"أكملتُ <strong>5 سنوات من التكوين في هندسة البرمجيات بجامعة USTHB</strong>، وتخصصتُ في تصميم معماريات برمجية موثوقة. يجمع أسلوبي بين الصرامة الأكاديمية — اختبار البرمجيات، الطرق الشكلية — والواقعية الميدانية.",
+    about_p2:"طوّرتُ من بين أعمالي نظام <strong>GMAO (نظام إدارة الصيانة بالحاسوب)</strong> لتتبع صيانة الطائرات — مشروع واجهتُ فيه مشكلات حقيقية تتعلق بسلامة البيانات، إدارة الأدوار، وموثوقية النظام.",
+    about_p3:"ما يحفزني: تحويل العمليات التشغيلية المعقدة إلى أدوات برمجية واضحة وقوية.",
+    stat_education_label:"التكوين", stat_education_value:"5 سنوات",
+    stat_stack_label:"التقنية الأساسية", stat_stack_value:"متكاملة",
+    stat_projects_label:"المشاريع المنجزة", stat_db_label:"قاعدة البيانات",
+    skills_tag:"02 — المهارات", skills_title:"الحزمة التقنية",
+    skill_languages_title:"لغات البرمجة", skill_backend_title:"الخلفية (Backend)", skill_frontend_title:"الواجهة والجوال",
+    skill_data_title:"البيانات", skill_tools_title:"المنهجيات والأدوات",
+    projects_tag:"03 — المشاريع", projects_title:"أعمال مختارة",
+    wo_label:"أمر عمل", status_live:"قيد الإنتاج", status_tbd:"قيد الإكمال",
+    p1_tag:"أنظمة الأعمال",
+    p1_title:"GMAO — نظام إدارة الصيانة بالحاسوب",
+    p1_desc:"تطبيق <b>متكامل (full-stack)</b> لإدارة صيانة الطائرات: تتبع أوامر العمل، الجدولة، إدارة مخزون القطع، ولوحات معلومات للموثوقية (MTTR، تكرار الأعطال). نظام صلاحيات من أربعة مستويات (مدير، مسؤول، مسؤول المخزون، فني الصيانة) يعكس التنظيم الحقيقي لفرق الصيانة.",
+    p1_c1:"ترحيل تدريجي للواجهة الأمامية من JavaScript إلى TypeScript دون توقف التطوير",
+    p1_c2:"تشخيص وحل تعارض في الأنواع INT/BIGINT كان يسبب فشلاً صامتاً في قيود المفتاح الأجنبي",
+    p1_c3:"إنشاء لوحة معلومات لتكرار الأعطال باستخدام Recharts لدعم اتخاذ القرار",
+    p1_c4:"تصميم نظام صلاحيات من 4 أدوار متوافق مع التنظيم الفعلي للأعمال",
+    p2_tag:"التواصل داخل الشركات",
+    p2_title:"SARPI — منصة مراسلة تعاونية",
+    p2_desc:"تطبيق ويب <b>للمراسلة الداخلية للشركات</b> يتيح للموظفين إنشاء <b>مجموعات نقاش حسب المشروع</b>. تجمع كل مجموعة محادثات الفريق، ومشاركة الملفات وأوامر العمل الخاصة بالمشروع، بالإضافة إلى تتبع تقدم المهام.",
+    p2_c1:"تصميم نظام مجموعات يربط تلقائياً بين الزملاء العاملين على نفس المشروع",
+    p2_c2:"إدارة مشاركة وتنظيم الملفات داخل محادثة جماعية",
+    p2_c3:"دمج تتبع تقدم المهام مباشرة ضمن سلسلة النقاش",
+    link_source:"الكود المصدري ←", link_demo:"عرض تجريبي ←",
+    p3_tag:"منصة تعليم إلكتروني",
+    p3_title:"AVARA — منصة تعلم اللغة الإنجليزية عبر الإنترنت",
+    p3_desc:"منصة <b>متكاملة (full-stack)</b> لمعهد لغة إنجليزية: حسابات للطلاب والأساتذة، <b>لوحة تحكم قابلة للتعديل بأسلوب Canva</b> (سحب وإفلات)، واختبارات عبر الإنترنت مع تصحيح.",
+    p3_c1:"تصميم لوحة تحكم قابلة للتعديل بأسلوب Canva (سحب وإفلات) لمحتوى الدورات",
+    p3_c2:"تنفيذ نظام تسجيل الدخول وحسابات المستخدمين (طلاب/أساتذة)",
+    p3_c3:"تصميم نظام امتحانات إلكترونية مع تصحيح",
+    p3_c4:"دمج ميزات الذكاء الاصطناعي عبر واجهات برمجة تطبيقات (API) خارجية",
+    experience_tag:"04 — المسار", experience_title:"المسار",
+    tl1_title:"GMAO — نظام إدارة الصيانة", tl1_org:"مشروع متكامل (Full-Stack)",
+    tl1_desc:"تصميم وتطوير نظام إدارة صيانة بالحاسوب لتتبع الطائرات، بالعمل ضمن فريق مكوّن من شخصين، من نمذجة البيانات إلى واجهة المستخدم.",
+    tl2_title:"هندسة — هندسة البرمجيات (شهادة كاملة، 5 سنوات)",
+    tl2_desc:"تكوين كامل في هندسة البرمجيات: المعماريات البرمجية، الاختبار وضمان الجودة، الطرق الشكلية (سلاسل ماركوف، شبكات بيتري).",
+    contact_title:"لنتحدث عن مشروعك القادم.",
+    contact_desc:"متاحة لفرص التدريب أو التعاون. لا تترددوا في التواصل معي.",
+    footer_rights:"© 2026 توبال هنا — جميع الحقوق محفوظة",
+    footer_tagline:"صُمم وطُوّر بعقلية React/TypeScript",
+    nav_toggle_aria:"القائمة"
+  }
+};
+
+let currentLang = 'en';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function typewrite(text){
+  const el = document.getElementById('roleText');
+  if(reduceMotion){ el.textContent = text; return; }
+  el.textContent = '';
+  let i = 0;
+  const speed = 14;
+  function step(){
+    if(i <= text.length){
+      el.textContent = text.slice(0, i);
+      i++;
+      setTimeout(step, speed);
+    }
+  }
+  step();
+}
+
+function applyLanguage(lang){
+  const dict = translations[lang];
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(dict[key] !== undefined){
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.getElementById('navToggle').setAttribute('aria-label', dict.nav_toggle_aria);
+  typewrite(dict.hero_role);
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.getAttribute('data-lang');
+    if(lang === currentLang) return;
+    const main = document.querySelector('body');
+    main.classList.add('lang-fade','fading');
+    setTimeout(() => {
+      applyLanguage(lang);
+      main.classList.remove('fading');
+    }, 180);
+  });
+});
+
+// mobile nav toggle
+const toggle = document.getElementById('navToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+
+// cursor spotlight on cards
+document.querySelectorAll('.ot-card, .skill-card, .contact-panel').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  });
+});
+
+// init
+applyLanguage('en');
+</script>
+
+</body>
+</html>
